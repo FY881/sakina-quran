@@ -291,7 +291,7 @@ fun PlayerScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
             var recH by remember { mutableStateOf(96.dp) }
             var footH by remember { mutableStateOf(36.dp) }
             // The ayah card always keeps ≥ 120dp (one Quran line + padding); the dock scrolls itself instead.
-            val cardMin = 120.dp
+            val cardMin = 170.dp
             val dockMax = minOf(maxHeight * 0.68f, (maxHeight - recH - cardMin - footH - 30.dp)).coerceAtLeast(96.dp)
             Column(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 // Reciter card
@@ -319,37 +319,48 @@ fun PlayerScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
                     val textScroll = rememberScrollState()
                     LaunchedEffect(st.sura, st.ayah) { textScroll.scrollTo(0) }
                     BoxWithConstraints(Modifier.fillMaxSize()) {
-                        val viewH = maxHeight
+                        // AU1 QA r4: fixed header + an ayah-only scroll area + a reserved hint strip, so neither the fade
+                        // nor the scroll pill is ever drawn over Quran glyphs, and short cards (offline error) stay readable.
+                        val compact = maxHeight < 240.dp
                         val overflows = textScroll.maxValue > 0
-                        Column(Modifier.fillMaxSize().then(if (overflows) Modifier.fadeEdges(textScroll) else Modifier).verticalScroll(textScroll)) {
-                            // Bottom padding reserves the scroll-hint pill's strip so it never sits over Quran glyphs;
-                            // short ayat stay centred in the space above it and never overflow.
-                            Column(
-                                Modifier.fillMaxWidth().heightIn(min = viewH).padding(bottom = 26.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
-                            ) {
-                                Text(if (su != null) "سورة ${su.name}" else "", fontFamily = QuranFont, fontSize = 28.sp, lineHeight = 48.sp, color = look.onCard, textAlign = TextAlign.Center)
-                                if (su != null) Muted(
-                                    if (st.ayah > 0) t("الآية ${num(st.ayah, true)} من ${num(su.ayas, true)} • الصفحة ${num(q.page(st.sura, st.ayah), true)}", "Ayah ${st.ayah} of ${su.ayas} • Page ${q.page(st.sura, st.ayah)}")
-                                    else t("الاستعاذة والبسملة", "Isti'adha & basmala"),
-                                )
-                                VSpace(8.dp)
-                                if (su != null && st.ayah > 0) RtlBox {
-                                    Text(
-                                        app.sakina.quran.quran.Tajweed.glueWaqf(q.displayAyah(st.sura, st.ayah)) + " " + app.sakina.quran.ui.quran.ayahMark(st.ayah),
-                                        fontFamily = QuranFont, fontSize = 24.sp, lineHeight = 48.sp, color = look.onCard, textAlign = TextAlign.Center,
-                                        modifier = Modifier.fillMaxWidth(),
-                                    )
+                        Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(
+                                if (su != null) "سورة ${su.name}" else "", fontFamily = QuranFont,
+                                fontSize = if (compact) 20.sp else 28.sp, lineHeight = if (compact) 32.sp else 48.sp,
+                                color = look.onCard, textAlign = TextAlign.Center, maxLines = 1,
+                            )
+                            if (su != null) Muted(
+                                if (st.ayah > 0) t("الآية ${num(st.ayah, true)} من ${num(su.ayas, true)} • الصفحة ${num(q.page(st.sura, st.ayah), true)}", "Ayah ${st.ayah} of ${su.ayas} • Page ${q.page(st.sura, st.ayah)}")
+                                else t("الاستعاذة والبسملة", "Isti'adha & basmala"),
+                            )
+                            VSpace(if (compact) 2.dp else 6.dp)
+                            BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+                                val areaH = maxHeight
+                                Column(
+                                    Modifier.fillMaxSize().then(if (overflows) Modifier.fadeEdges(textScroll, 18.dp) else Modifier).verticalScroll(textScroll),
+                                ) {
+                                    Column(
+                                        Modifier.fillMaxWidth().heightIn(min = areaH),
+                                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+                                    ) {
+                                        if (su != null && st.ayah > 0) RtlBox {
+                                            Text(
+                                                app.sakina.quran.quran.Tajweed.glueWaqf(q.displayAyah(st.sura, st.ayah)) + " " + app.sakina.quran.ui.quran.ayahMark(st.ayah),
+                                                fontFamily = QuranFont, fontSize = 24.sp, lineHeight = 48.sp, color = look.onCard, textAlign = TextAlign.Center,
+                                                modifier = Modifier.fillMaxWidth(),
+                                            )
+                                        }
+                                        if (st.inGap) Muted(t("توقّف بين الآيات…", "Pause between ayat…"))
+                                    }
                                 }
-                                if (st.inGap) Muted(t("توقّف بين الآيات…", "Pause between ayat…"))
-                                VSpace(6.dp)
                             }
-                        }
-                        // Scroll hint while more of the ayah is below.
-                        if (overflows && textScroll.canScrollForward) Box(
-                            Modifier.align(Alignment.BottomCenter).clip(CircleShape).background(look.card).padding(horizontal = 10.dp, vertical = 1.dp),
-                        ) {
-                            Icon(Icons.Outlined.KeyboardArrowDown, t("مرّر لبقية الآية", "Scroll for the rest of the ayah"), tint = look.onCardMuted, modifier = Modifier.size(22.dp))
+                            // Reserved strip under the text: the scroll hint lives here, never on top of the ayah.
+                            Box(Modifier.fillMaxWidth().height(22.dp), contentAlignment = Alignment.Center) {
+                                if (overflows && textScroll.canScrollForward) Icon(
+                                    Icons.Outlined.KeyboardArrowDown, t("مرّر لبقية الآية", "Scroll for the rest of the ayah"),
+                                    tint = look.onCardMuted, modifier = Modifier.size(20.dp),
+                                )
+                            }
                         }
                     }
                 }
