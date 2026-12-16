@@ -304,12 +304,19 @@ private fun MushafPage(q: Quran, page: Int, prefs: ReaderPrefs, simple: Array<St
                                 val pad = if (h.playing) 4f + 3.dp.toPx() else 1f
                                 val left = (minOf(xa, xb) - pad).coerceAtLeast(0f); val right = (maxOf(xa, xb) + pad).coerceAtMost(size.width)
                                 val top = l.getLineTop(line); val bottom = l.getLineBottom(line); val lh = bottom - top
-                                val t0 = if (h.playing) maxOf(top + 1f, top + lh * .10f - 5.dp.toPx()) else top + lh * .16f
-                                val b0 = bottom - lh * (if (h.playing) .06f else .12f)
+                                val t0 = if (h.playing) top else top + lh * .16f
+                                val b0 = bottom - lh * (if (h.playing) .03f else .12f)
                                 val r = CornerRadius(lh * .22f, lh * .22f)
-                                val fill = h.color.copy(alpha = when { h.playing -> if (paper.dark) .38f else .28f; h.selected -> if (paper.dark) .16f else .20f; else -> if (paper.dark) .14f else .20f })
+                                val fill = h.color.copy(alpha = when { h.playing -> if (paper.dark) .42f else .32f; h.selected -> if (paper.dark) .16f else .20f; else -> if (paper.dark) .14f else .20f })
                                 drawRoundRect(fill, Offset(left, t0), Size(right - left, b0 - t0), r)
-                                val sw = when { h.playing -> 5f; h.selected -> 2.4f; else -> 1.2f }
+                                // AU1 QA r4: the playing ayah gets a fill covering the whole line box (stop marks
+                                // included) plus a solid underline, with no outline, so no border ever crosses a glyph.
+                                if (h.playing) {
+                                    val uw = 3.dp.toPx(); val uy = b0 - uw / 2f
+                                    drawLine(h.color, Offset(left + lh * .15f, uy), Offset(right - lh * .15f, uy), strokeWidth = uw, cap = androidx.compose.ui.graphics.StrokeCap.Round)
+                                    continue
+                                }
+                                val sw = when { h.selected -> 2.4f; else -> 1.2f }
                                 val ins = sw / 2f
                                 drawRoundRect(
                                     h.color.copy(alpha = when { h.playing -> 1f; h.selected -> .75f; else -> .40f }), Offset(left + ins, t0 + ins), Size((right - left - sw).coerceAtLeast(0f), (b0 - t0 - sw).coerceAtLeast(0f)), r,
