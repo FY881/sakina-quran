@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sakina.quran.QuranQ2Test" tests="21" skipped="0" failures="0" errors="0" timestamp="2026-12-16T04:41:30.837Z" hostname="runnervm5g69j" time="0.736">
+  <properties/>
+  <testcase name="mushafPagesCoverEveryAyahOnce" classname="app.sakina.quran.QuranQ2Test" time="0.073"/>
+  <testcase name="bundledEditionsAreVerbatimAndComplete" classname="app.sakina.quran.QuranQ2Test" time="0.138"/>
+  <testcase name="tajweedSpansAreSaneForWholeQuran" classname="app.sakina.quran.QuranQ2Test" time="0.143"/>
+  <testcase name="uthmaniIsVerbatimTanzil" classname="app.sakina.quran.QuranQ2Test" time="0.033"/>
+  <testcase name="readingStats" classname="app.sakina.quran.QuranQ2Test" time="0.016"/>
+  <testcase name="wirdAlarmNextTime" classname="app.sakina.quran.QuranQ2Test" time="0.0"/>
+  <testcase name="translationSearch" classname="app.sakina.quran.QuranQ2Test" time="0.125"/>
+  <testcase name="translitTags" classname="app.sakina.quran.QuranQ2Test" time="0.002"/>
+  <testcase name="khatmaPlanAndRebalance" classname="app.sakina.quran.QuranQ2Test" time="0.002"/>
+  <testcase name="khatmaJsonRoundTrip" classname="app.sakina.quran.QuranQ2Test" time="0.008"/>
+  <testcase name="topicsAreValid" classname="app.sakina.quran.QuranQ2Test" time="0.022"/>
+  <testcase name="basmalaShownAsBlockNotDuplicated" classname="app.sakina.quran.QuranQ2Test" time="0.017"/>
+  <testcase name="waqfMarksStayWithTheirWord" classname="app.sakina.quran.QuranQ2Test" time="0.03"/>
+  <testcase name="simpleScriptIsVerbatimTanzil" classname="app.sakina.quran.QuranQ2Test" time="0.034"/>
+  <testcase name="khatmaHelpers" classname="app.sakina.quran.QuranQ2Test" time="0.001"/>
+  <testcase name="challengePagesMatchMushaf" classname="app.sakina.quran.QuranQ2Test" time="0.012"/>
+  <testcase name="tajweedKnownRules" classname="app.sakina.quran.QuranQ2Test" time="0.012"/>
+  <testcase name="arabicDigitsInReferences" classname="app.sakina.quran.QuranQ2Test" time="0.0"/>
+  <testcase name="recitersCatalogue" classname="app.sakina.quran.QuranQ2Test" time="0.029"/>
+  <testcase name="alQuranCloudConversion" classname="app.sakina.quran.QuranQ2Test" time="0.012"/>
+  <testcase name="surahInfoComplete" classname="app.sakina.quran.QuranQ2Test" time="0.015"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

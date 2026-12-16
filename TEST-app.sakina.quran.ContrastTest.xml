@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.sakina.quran.ContrastTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-16T04:41:30.791Z" hostname="runnervm5g69j" time="0.028">
+  <properties/>
+  <testcase name="readableOnKeepsGoodColours" classname="app.sakina.quran.ContrastTest" time="0.013"/>
+  <testcase name="warnBadgesPassAA" classname="app.sakina.quran.ContrastTest" time="0.003"/>
+  <testcase name="toneBadgesPassAA" classname="app.sakina.quran.ContrastTest" time="0.012"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
